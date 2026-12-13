@@ -1,0 +1,24 @@
+digraph Activity {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.55",fontname="DejaVu Sans",labelloc=t,fontsize=22,label="Диаграмма активностей · UC07\nУказать участие в научном проекте"];
+ node [shape=box,style="rounded,filled",fillcolor="#e8f3fd",color="#4c6a8a",fontname="DejaVu Sans",fontsize=13,margin="0.16,0.10"];
+ edge [color="#39546e",fontname="DejaVu Sans",fontsize=10,arrowsize=0.8];
+ start [shape=circle,width=0.21,fixedsize=true,fillcolor="#233849",color="#233849",label=""];
+ input [label="Оператор выбирает сотрудника,\nпроект и вводит часы"];
+ employee [label="University.get_employee(ss_no)"];
+ research [shape=diamond,style=filled,fillcolor="#fff6df",label="Сотрудник найден\nи является научным?"];
+ project [label="University.get_project(project_name)"];
+ valid [shape=diamond,style=filled,fillcolor="#fff6df",label="Проект найден\nи часы > 0?"];
+ existing [shape=diamond,style=filled,fillcolor="#fff6df",label="Участие уже\nзарегистрировано?"];
+ update [label="Participation.set_hours(hours)"];
+ create [label="Создать Participation(project, hours)\nи добавить в список участий"];
+ merged [shape=diamond,style=filled,fillcolor="#fff6df",label="",width=0.25,height=0.25,fixedsize=true];
+ success [label="Вернуть Participation\nи показать результат",fillcolor="#e1f4e8"];
+ error [label="Показать ошибку;\nне менять данные",fillcolor="#fce8e7"];
+ end [shape=doublecircle,width=0.25,fixedsize=true,fillcolor="#233849",color="#233849",label=""];
+ start -> input -> employee -> research;
+ research -> project [label=" [да]"]; research -> error [label=" [нет]"];
+ project -> valid; valid -> existing [label=" [да]"]; valid -> error [label=" [нет]"];
+ existing -> update [label=" [да]"]; existing -> create [label=" [нет]"];
+ {rank=same; update; create}
+ update -> merged; create -> merged; merged -> success; success -> end; error -> end;
+}

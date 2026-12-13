@@ -1,0 +1,29 @@
+$ python -m compileall -q app.py cli.py src generated tools tests
+
+[exit code: 0]
+
+$ python -m unittest discover -s tests -v
+test_uc01_summary_and_count (test_domain.DomainTests.test_uc01_summary_and_count) ... ok
+test_uc02_faculty_and_dean (test_domain.DomainTests.test_uc02_faculty_and_dean) ... ok
+test_uc03_add_institute (test_domain.DomainTests.test_uc03_add_institute) ... ok
+test_uc04_register_three_categories (test_domain.DomainTests.test_uc04_register_three_categories) ... ok
+test_uc05_attach_without_duplicates (test_domain.DomainTests.test_uc05_attach_without_duplicates) ... ok
+test_uc06_create_project_and_dates (test_domain.DomainTests.test_uc06_create_project_and_dates) ... ok
+test_uc07_create_and_update_participation (test_domain.DomainTests.test_uc07_create_and_update_participation) ... ok
+test_uc08_course_id_and_hours (test_domain.DomainTests.test_uc08_course_id_and_hours) ... ok
+test_uc09_assign_course (test_domain.DomainTests.test_uc09_assign_course) ... ok
+test_web_ui_workflow (test_web.WebTests.test_web_ui_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK
+[exit code: 0]
+
+$ python tools/uml_tool.py verify
+OK: состав классов, поля, методы, наследование и отношения совпадают
+[exit code: 0]
+
+$ python tools/render_sequence.py
+OK: все сообщения диаграммы последовательностей соответствуют методам классов.
+[exit code: 0]

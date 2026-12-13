@@ -1,0 +1,397 @@
+{
+  "classes": [
+    {
+      "name": "University",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "faculties",
+          "type": "Annotated[list[Faculty], \"composition|1|1..*|faculties|source\"]"
+        },
+        {
+          "name": "employees",
+          "type": "Annotated[list[Employee], \"aggregation|1|1..*|employees|source\"]"
+        },
+        {
+          "name": "projects",
+          "type": "Annotated[list[Project], \"aggregation|1|0..*|projects|source\"]"
+        },
+        {
+          "name": "courses",
+          "type": "Annotated[list[Course], \"aggregation|1|0..*|courses|source\"]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, name: str, initial_faculty: Faculty",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "employee_count",
+          "args": "self",
+          "return": "int",
+          "abstract": false
+        },
+        {
+          "name": "get_employee",
+          "args": "self, ss_no: str",
+          "return": "Employee",
+          "abstract": false
+        },
+        {
+          "name": "get_faculty",
+          "args": "self, name: str",
+          "return": "Faculty",
+          "abstract": false
+        },
+        {
+          "name": "get_institute",
+          "args": "self, faculty_name: str, institute_name: str",
+          "return": "Institute",
+          "abstract": false
+        },
+        {
+          "name": "get_project",
+          "args": "self, name: str",
+          "return": "Project",
+          "abstract": false
+        },
+        {
+          "name": "get_course",
+          "args": "self, course_id: str",
+          "return": "Course",
+          "abstract": false
+        },
+        {
+          "name": "add_faculty",
+          "args": "self, name: str, dean_ss_no: str, institute_name: str, address: str",
+          "return": "Faculty",
+          "abstract": false
+        },
+        {
+          "name": "add_institute",
+          "args": "self, faculty_name: str, name: str, address: str",
+          "return": "Institute",
+          "abstract": false
+        },
+        {
+          "name": "register_employee",
+          "args": "self, ss_no: str, name: str, email: str, kind: str, field_of_study: str = '', faculty_name: str = '', institute_name: str = '', course_id: str = ''",
+          "return": "Employee",
+          "abstract": false
+        },
+        {
+          "name": "attach_researcher",
+          "args": "self, ss_no: str, faculty_name: str, institute_name: str",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "create_project",
+          "args": "self, name: str, start: date, end: date",
+          "return": "Project",
+          "abstract": false
+        },
+        {
+          "name": "record_participation",
+          "args": "self, ss_no: str, project_name: str, hours: int",
+          "return": "Participation",
+          "abstract": false
+        },
+        {
+          "name": "create_course",
+          "args": "self, course_id: str, name: str, weekly_hours: float",
+          "return": "Course",
+          "abstract": false
+        },
+        {
+          "name": "assign_course",
+          "args": "self, ss_no: str, course_id: str",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "view_summary",
+          "args": "self",
+          "return": "str",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "dean",
+          "type": "Annotated[Employee, \"association|0..1|1|dean|source\"]"
+        },
+        {
+          "name": "institutes",
+          "type": "Annotated[list[Institute], \"composition|1|1..*|institutes|source\"]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, name: str, dean: Employee, first_institute: Institute",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "add_institute",
+          "args": "self, institute: Institute",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "get_institute",
+          "args": "self, name: str",
+          "return": "Institute",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Institute",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "address",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, name: str, address: str",
+          "return": "None",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "base": "ABC",
+      "abstract": true,
+      "fields": [
+        {
+          "name": "ss_no",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "email",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, ss_no: str, name: str, email: str",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "role",
+          "args": "self",
+          "return": "str",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "name": "AdministrativeEmployee",
+      "base": "Employee",
+      "abstract": false,
+      "fields": [],
+      "methods": [
+        {
+          "name": "role",
+          "args": "self",
+          "return": "str",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "ResearchAssociate",
+      "base": "Employee",
+      "abstract": false,
+      "fields": [
+        {
+          "name": "field_of_study",
+          "type": "str"
+        },
+        {
+          "name": "institutes",
+          "type": "Annotated[list[Institute], \"aggregation|0..*|1..*|affiliated|target\"]"
+        },
+        {
+          "name": "participations",
+          "type": "Annotated[list[Participation], \"composition|1|0..*|participations|source\"]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, ss_no: str, name: str, email: str, field_of_study: str, first_institute: Institute",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "role",
+          "args": "self",
+          "return": "str",
+          "abstract": false
+        },
+        {
+          "name": "attach_institute",
+          "args": "self, institute: Institute",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "participate",
+          "args": "self, project: Project, hours: int",
+          "return": "Participation",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Lecturer",
+      "base": "ResearchAssociate",
+      "abstract": false,
+      "fields": [
+        {
+          "name": "courses",
+          "type": "Annotated[list[Course], \"association|0..*|1..*|teaches|source\"]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, ss_no: str, name: str, email: str, field_of_study: str, first_institute: Institute, first_course: Course",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "role",
+          "args": "self",
+          "return": "str",
+          "abstract": false
+        },
+        {
+          "name": "assign_course",
+          "args": "self, course: Course",
+          "return": "None",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "start",
+          "type": "date"
+        },
+        {
+          "name": "end",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, name: str, start: date, end: date",
+          "return": "None",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Participation",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "project",
+          "type": "Annotated[Project, \"association|0..*|1|project|source\"]"
+        },
+        {
+          "name": "hours",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, project: Project, hours: int",
+          "return": "None",
+          "abstract": false
+        },
+        {
+          "name": "set_hours",
+          "args": "self, hours: int",
+          "return": "None",
+          "abstract": false
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "base": null,
+      "abstract": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "weekly_hours",
+          "type": "float"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "args": "self, course_id: str, name: str, weekly_hours: float",
+          "return": "None",
+          "abstract": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+digraph UseCases {
+ graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.22", ranksep="1.0", fontname="DejaVu Sans", labelloc=t, fontsize=23,label="Диаграмма прецедентов"];
+ node [fontname="DejaVu Sans", fontsize=13];
+ edge [dir=none, color="#475c70", penwidth=1.2];
+ operator [shape=box, style=filled, fillcolor="#ffffff", color="#4e647d",label="«actor»\nОператор\nуниверситета"];
+ subgraph cluster_system {
+  label="Университетская информационная система"; fontsize=17; fontname="DejaVu Sans"; color="#355979"; style="rounded"; penwidth=1.5; margin=23;
+  node [shape=ellipse, style=filled,fillcolor="#e7f2fc",color="#536f8f", width=4.6,height=0.68];
+  uc1 [label="UC01 · Просмотреть структуру\nи сведения о сотрудниках"];
+  uc2 [label="UC02 · Добавить факультет\nи назначить декана"];
+  uc3 [label="UC03 · Добавить кафедру"];
+  uc4 [label="UC04 · Зарегистрировать сотрудника"];
+  uc5 [label="UC05 · Прикрепить научного\nсотрудника к кафедре"];
+  uc6 [label="UC06 · Создать научный проект"];
+  uc7 [label="UC07 · Указать участие\nв научном проекте"];
+  uc8 [label="UC08 · Создать учебный курс"];
+  uc9 [label="UC09 · Назначить преподавателя\nна курс"];
+  {rank=same; uc1; uc2; uc3; uc4; uc5; uc6; uc7; uc8; uc9}
+ }
+ operator -> {uc1 uc2 uc3 uc4 uc5 uc6 uc7 uc8 uc9};
+}

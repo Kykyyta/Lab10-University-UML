@@ -1,0 +1,22 @@
+{
+  "use_case": "UC07",
+  "title": "Указать участие в научном проекте",
+  "scenario": "Новое участие, успешный сценарий",
+  "participants": [
+    {"id":"actor","label":"Оператор университета","kind":"actor","x":105},
+    {"id":"u","label":"university: University","class":"University","x":430},
+    {"id":"r","label":"employee: ResearchAssociate","class":"ResearchAssociate","x":850},
+    {"id":"p","label":"participation: Participation","class":"Participation","x":1245,"created":true}
+  ],
+  "messages": [
+    {"from":"actor","to":"u","label":"record_participation(ss_no, project_name, hours)","method":"record_participation","y":189},
+    {"from":"u","to":"u","label":"get_employee(ss_no)","method":"get_employee","y":247},
+    {"from":"u","to":"u","label":"get_project(project_name)","method":"get_project","y":329},
+    {"from":"u","to":"r","label":"participate(project, hours)","method":"participate","y":410},
+    {"from":"r","to":"p","label":"«create» Participation(project, hours)","method":"__init__","kind":"create","y":484},
+    {"from":"p","to":"p","label":"set_hours(hours)","method":"set_hours","y":563},
+    {"from":"p","to":"r","label":"participation","kind":"return","y":653},
+    {"from":"r","to":"u","label":"participation","kind":"return","y":713},
+    {"from":"u","to":"actor","label":"participation → результат операции","kind":"return","y":773}
+  ]
+}
